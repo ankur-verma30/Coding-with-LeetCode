@@ -1,18 +1,25 @@
 class Solution {
 public:
     vector<vector<int>> generate(int numRows) {
-        vector<vector<int>> dp(numRows);
-        dp[0] = {1};
+        vector<vector<int>>ans;
 
-        for (int i = 1; i < numRows; i++) {
-            dp[i] = vector<int>(i + 1, -1);
-            dp[i][0] = 1;
-            for (int j = 1; j < i; j++) {
-                dp[i][j] = dp[i - 1][j] + dp[i - 1][j - 1];
+        ans.push_back({1});
+
+        for(int i=1;i<numRows;i++){
+            vector<int>prev=ans[i-1];
+            vector<int>curr;
+            curr.push_back(1);
+
+            for(int index=0;index<prev.size();index++){
+                int currValue=prev[index];
+                int next;
+                next= (index+1<prev.size())? prev[index+1]: 0;
+                int sum=currValue+next;
+                curr.push_back(sum);
             }
-            dp[i][i] = 1;
-        }
 
-        return dp;
+            ans.push_back(curr);
+        }
+        return ans;
     }
 };
