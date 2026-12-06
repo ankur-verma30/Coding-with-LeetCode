@@ -1,16 +1,25 @@
 class Solution {
 public:
     vector<int> getRow(int rowIndex) {
-        vector<int> dp;
+        vector<vector<int>>ans;
 
-        for (int i = 0; i <= rowIndex; i++) {
-            vector<int> curr(i + 1, 1);
+        ans.push_back({1});
 
-            for (int j = 1; j < i; j++) {
-                curr[j] = dp[j - 1] + dp[j];
+        for(int i=1;i<=rowIndex;i++){
+            vector<int>prev=ans[i-1];
+            vector<int>curr;
+            curr.push_back(1);
+
+            for(int index=0;index<prev.size();index++){
+                int currValue=prev[index];
+                int next;
+                next= (index+1<prev.size())? prev[index+1]: 0;
+                int sum=currValue+next;
+                curr.push_back(sum);
             }
-            dp = curr;
+
+            ans.push_back(curr);
         }
-        return dp;
+        return ans[rowIndex];
     }
 };
