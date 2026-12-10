@@ -1,31 +1,27 @@
 class Solution {
 public:
-    vector<int> productExceptSelf(vector<int>& arr) {
-        long long pro = 1;
-        int zeroCount = 0;
-        int n = arr.size();
+    vector<int> productExceptSelf(vector<int>& nums) {
+        int n=nums.size();
+        long long prod=1;
+        int zeroCount=0;
 
-        for (int i = 0; i < n; i++) {
-            if (arr[i] == 0) {
-                zeroCount++;
-                continue;
-            } else
-                pro *= arr[i];
+        for(int num:nums){
+            if(num==0) zeroCount++;
+            else prod*=num;
         }
 
-        vector<int> res(n);
-        for (int i = 0; i < n; i++) {
-            if (zeroCount) {
-                if (arr[i] != 0)
-                    res[i] = 0;
-                else if (arr[i] == 0 && zeroCount <= 1)
-                    res[i] = pro;
-                else if (arr[i] == 0 && zeroCount > 1)
-                    res[i] = 0;
-            } else
-                res[i] = pro / arr[i];
-        }
+        vector<int>ans(n,0);
+        if(zeroCount>1) return ans;
 
-        return res;
+        for(int i=0;i<n;i++){
+            if(zeroCount==1){
+                if(nums[i]!=0) ans[i]=0;
+                else ans[i]=prod;
+            }
+            else{
+                ans[i]=prod/nums[i];
+            }
+        }
+        return ans;
     }
 };
