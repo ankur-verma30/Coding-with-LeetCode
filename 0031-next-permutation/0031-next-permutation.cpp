@@ -1,24 +1,28 @@
 class Solution {
 public:
     void nextPermutation(vector<int>& nums) {
-        int swapIndex = -1,n = nums.size();
+        int n = nums.size();
+        int index = -1;
+        int maxIndex = -1;
 
-        for (int i = n - 2; i >= 0; i--) {
-            if (nums[i] < nums[i + 1]) {
-                swapIndex = i;
+        for (int i = n - 1; i > 0; i--) {
+            if (nums[i - 1] < nums[i]) {
+                index = i - 1;
                 break;
             }
         }
-            if(swapIndex!=-1){
-            for(int i=n-1;i>=swapIndex;i--){
-            if (nums[i] > nums[swapIndex] ) {
-              swap(nums[i],nums[swapIndex]);
-                break;
+
+        if (index != -1) {
+            for (int i = n - 1; i > index; i--) {
+                if (nums[i] > nums[index]) {
+                    maxIndex = i;
+                    break;
+                }
             }
+
+            swap(nums[index], nums[maxIndex]);
         }
-            }
-    
-    if (swapIndex != -1) reverse(nums.begin() + swapIndex+1, nums.end());
-    else reverse(nums.begin(), nums.end());
-}
+
+        reverse(nums.begin() + index + 1, nums.end());
+    }
 };
