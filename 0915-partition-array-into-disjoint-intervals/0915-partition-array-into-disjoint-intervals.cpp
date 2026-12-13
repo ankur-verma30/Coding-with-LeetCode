@@ -14,7 +14,6 @@ public:
         }
 
         for (int i = 0; i < n; i++) {
-            cout<<prefix[i]<<" "<<suffix[i]<<endl;
             if (prefix[i] <= suffix[i+1])
                 return i+1;
         }
